@@ -13,6 +13,7 @@ An example DID is: `did:zu:ewvi7nxzyoun6zhxrhs64oiz`
 
 - The specification, the TypeScript library (`@did-plc/lib`), the directory server (`@did-plc/server`), the website and the OpenAPI description use the `did:zu:` prefix and the directory `https://plc.zuzalu.ink`.
 - The directory answers `400` for any identifier that is not `did:zu`, including `did:plc` identifiers.
+- Operations allow up to 32 entries each in `verificationMethods`, `services` and `alsoKnownAs`, and up to 65,536 bytes in DAG-CBOR encoding.
 - The interop test vectors in `interop_tests/` carry `did:zu:` identifiers. Only the `did` field of each entry changed; the signed operations are byte-for-byte the upstream ones.
 - Package names (`@did-plc/*`) and operation type names (`plc_operation`, `plc_tombstone`) are unchanged.
 

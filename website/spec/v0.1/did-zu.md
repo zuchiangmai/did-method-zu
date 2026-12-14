@@ -18,7 +18,8 @@ Control over a `did:zu` identity rests in a set of reconfigurable rotation keys 
 
 - the method name is `zu`, so identifiers are written `did:zu:<identifier>`;
 - the directory is `https://plc.zuzalu.ink`. A `did:zu` identifier is resolved only against this directory, never against the `did:plc` directory (`https://plc.directory`);
-- the two methods are separate namespaces. See "Namespace Separation" under Security Considerations.
+- the two methods are separate namespaces. See "Namespace Separation" under Security Considerations;
+- an operation may carry up to 32 entries each in `verificationMethods`, `services` and `alsoKnownAs`, and up to 65,536 bytes in signed DAG-CBOR encoding.
 
 Names that are part of the operation data are kept as in `did:plc`, so that operations remain byte-for-byte identical: the operation `type` values are still `plc_operation`, `plc_tombstone` and `create`.
 
@@ -80,7 +81,7 @@ Legacy `create` operations exist in the history of the `did:plc` directory. The 
 
 The process for signing and hashing operation objects is to first encode them in the DAG-CBOR binary serialization format. [DAG-CBOR](https://ipld.io/specs/codecs/dag-cbor/spec/) is a restricted subset of the Concise Binary Object Representation (CBOR), an IETF standard (RFC 8949), with semantics and value types similar to JSON.
 
-As an anti-abuse mechanism, operations have a maximum size when encoded as DAG-CBOR. The current limit is 7500 bytes.
+As an anti-abuse mechanism, operations have a maximum size when encoded as DAG-CBOR. The limit is 65,536 bytes.
 
 For signatures, the object is first encoded as DAG-CBOR _without_ the `sig` field at all (as opposed to a `null` value in that field). Those bytes are signed using ECDSA-SHA256, and the signature value is encoded as follows:
 
