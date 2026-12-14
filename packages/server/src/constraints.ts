@@ -7,14 +7,14 @@ import {
   parseDidKey,
 } from '@atproto/crypto'
 
-const MAX_OP_BYTES = 4000
-const MAX_AKA_ENTRIES = 10
+export const MAX_OP_BYTES = 65536
+export const MAX_AKA_ENTRIES = 32
 const MAX_AKA_LENGTH = 258 // max handle length (253) plus at:// prefix (5)
 const MAX_ROTATION_ENTRIES = 10
-const MAX_SERVICE_ENTRIES = 10
+export const MAX_SERVICE_ENTRIES = 32
 const MAX_SERVICE_TYPE_LENGTH = 256
 const MAX_SERVICE_ENDPOINT_LENGTH = 512
-const MAX_VERIFICATION_METHOD_ENTRIES = 10
+export const MAX_VERIFICATION_METHOD_ENTRIES = 32
 const MAX_ID_LENGTH = 32
 const MAX_DID_KEY_LENGTH = 256 // k256 = 57, BLS12-381 = 143
 
